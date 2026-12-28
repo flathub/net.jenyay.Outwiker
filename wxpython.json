@@ -4,6 +4,25 @@
     "build-commands": [],
     "modules": [
         {
+            "name": "python3-numpy",
+            "buildsystem": "simple",
+            "build-commands": [
+                "python -m pip install -vvv --ignore-installed --no-index --find-links=\"file://${PWD}\" --prefix=${FLATPAK_DEST} \"numpy==2.6.0\" "
+            ],
+            "sources": [
+                {
+                    "type": "file",
+                    "url": "https://files.pythonhosted.org/packages/00/45/c3eb639d9725fac8b7c9a3b349e654f3f7929b36e0d224337a8bd3c75373/numpy-2.6.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+                    "sha256": "36bd76d5de4638a9e9557e867de74853b309235e7fb4861a41ad8cc88b8c800a"
+                },
+                {
+                    "type": "file",
+                    "url": "https://files.pythonhosted.org/packages/42/a6/796f0f194a4d275c8044ea3e9002677395d441a7853a98d64c752e549046/numpy-2.6.0-cp314-cp314-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+                    "sha256": "06173679c7845830b4839f495f556175244b839af30ef1d73b7adce69b48fb0c"
+                }
+            ]
+        },
+        {
             "name": "python3-wxPython",
             "buildsystem": "simple",
             "build-commands": [
@@ -49,6 +68,11 @@
                     "type": "file",
                     "url": "https://files.pythonhosted.org/packages/de/c8/b7bbe257b8ce2d368948504abad8fe4b4c69f310c6ac06748e5b41f8467e/wxpython-4.4.0-cp314-cp314-manylinux_2_39_x86_64.whl",
                     "sha256": "27a2089d4d5a2933cc6e85c37e22a9090d93c6ab3f9a63fba654d046ee0c9481"
+                },
+                {
+                    "type": "file",
+                    "url": "https://files.pythonhosted.org/packages/1d/2c/d37d8283387cf3a288300b7c5e2e84e754e4c6a91b6ff221591b5497baac/wxpython-4.4.0.tar.gz",
+                    "sha256": "0495b4b2cbcf575c3e623ad8953118521a8df7a4e277111055936a331b0a5983"
                 }
             ]
         }
