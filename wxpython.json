@@ -52,17 +52,26 @@
             ]
         },
         {
-            "name": "python3-wxPython",
+            "name": "python3-sip",
             "buildsystem": "simple",
             "build-commands": [
-                "python -m pip install --verbose --exists-action=i --no-index --find-links=\"file://${PWD}\" --prefix=${FLATPAK_DEST} \"wxPython==4.4.0\" --no-build-isolation"
+                "python -m pip install --verbose --exists-action=i --no-index --find-links=\"file://${PWD}\" --prefix=${FLATPAK_DEST} \"sip==6.16.1\""
             ],
             "sources": [
                 {
                     "type": "file",
-                    "url": "https://files.pythonhosted.org/packages/3c/ca/6b4861723d1bd92d0a21afece74fc63d9bd62fabb1dcc209113972505434/sip-6.16.1.tar.gz",
-                    "sha256": "0a739c9cd2929de4e0884456d8caf3cfb22c10534757c7797bd8dc6bd9ed69bc"
-                },
+                    "url": "https://files.pythonhosted.org/packages/8d/9c/a4943974dd017756b066815e36b429321a2cfa1e7b74d496b26784df43d1/sip-6.16.1-py3-none-any.whl",
+                    "sha256": "e2680b2b68f76d391793d7cff0a06967399a38ec2f2ae3074bd3d3a66e316046"
+                }
+            ]
+        },
+        {
+            "name": "python3-wxPython",
+            "buildsystem": "simple",
+            "build-commands": [
+                "DOXYGEN=/usr/bin/doxygen python -m pip install --verbose --exists-action=i --no-index --find-links=\"file://${PWD}\" --prefix=${FLATPAK_DEST} \"wxPython==4.4.0\" --no-build-isolation"
+            ],
+            "sources": [
                 {
                     "type": "file",
                     "url": "https://files.pythonhosted.org/packages/d7/d8/05696357e0311f5b5c316d7b95f46c669dd9c15aaeecbb48c7d0aeb88c40/appdirs-1.4.4.tar.gz",
