@@ -21,7 +21,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/Jenyay/outwiker
-        commit: 25253c4c172d131426ec60502a5a4dd6291eb72b
+        commit: f4122989cef7058cc7c099ca98345a82a25638a0
       - type: file
         path: Makefile
       - type: file
