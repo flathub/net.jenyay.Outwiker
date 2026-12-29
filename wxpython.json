@@ -4,17 +4,74 @@
     "build-commands": [],
     "modules": [
         {
-            "name": "python3-wxPython",
+            "name": "python3-numpy",
             "buildsystem": "simple",
             "build-commands": [
-                "python -m pip install --verbose --exists-action=i --no-index --find-links=\"file://${PWD}\" --prefix=${FLATPAK_DEST} \"wxPython==4.3.1\" --no-build-isolation"
+                "python -m pip install -vvv --no-index --find-links=\"file://${PWD}\" --prefix=${FLATPAK_DEST} \"numpy==2.6.0\" "
             ],
             "sources": [
                 {
                     "type": "file",
-                    "url": "https://files.pythonhosted.org/packages/3c/ca/6b4861723d1bd92d0a21afece74fc63d9bd62fabb1dcc209113972505434/sip-6.16.1.tar.gz",
-                    "sha256": "0a739c9cd2929de4e0884456d8caf3cfb22c10534757c7797bd8dc6bd9ed69bc"
+                    "url": "https://files.pythonhosted.org/packages/00/45/c3eb639d9725fac8b7c9a3b349e654f3f7929b36e0d224337a8bd3c75373/numpy-2.6.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+                    "sha256": "36bd76d5de4638a9e9557e867de74853b309235e7fb4861a41ad8cc88b8c800a"
                 },
+                {
+                    "type": "file",
+                    "url": "https://files.pythonhosted.org/packages/42/a6/796f0f194a4d275c8044ea3e9002677395d441a7853a98d64c752e549046/numpy-2.6.0-cp314-cp314-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+                    "sha256": "06173679c7845830b4839f495f556175244b839af30ef1d73b7adce69b48fb0c"
+                }
+            ]
+        },
+        {
+            "name": "python3-requests",
+            "buildsystem": "simple",
+            "build-commands": [
+                "python -m pip install -vvv --no-index --find-links=\"file://${PWD}\" --prefix=${FLATPAK_DEST} \"requests==2.34.2\" "
+            ],
+            "sources": [
+                {
+                    "type": "file",
+                    "url": "https://files.pythonhosted.org/packages/db/8f/61959034484a4a7c527811f4721e75d02d653a35afb0b6054474d8185d4c/charset_normalizer-3.4.7-py3-none-any.whl",
+                    "sha256": "3dce51d0f5e7951f8bb4900c257dad282f49190fdbebecd4ba99bcc41fef404d"
+                },
+                {
+                    "type": "file",
+                    "url": "https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl",
+                    "sha256": "12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435"
+                },
+                {
+                    "type": "file",
+                    "url": "https://files.pythonhosted.org/packages/59/8c/57e832b7af6d7c5abe66eb3fbe3a3a32f4d11ea23a1aa7131371035be991/certifi-2026.5.20-py3-none-any.whl",
+                    "sha256": "3c52e209ba0a4ad7aebe60436a4ab349c39e1e602e8c134221e546902ad25897"
+                },
+                {
+                    "type": "file",
+                    "url": "https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl",
+                    "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0"
+                }
+            ]
+        },
+        {
+            "name": "python3-sip",
+            "buildsystem": "simple",
+            "build-commands": [
+                "python -m pip install --verbose --exists-action=i --no-index --find-links=\"file://${PWD}\" --prefix=${FLATPAK_DEST} \"sip==6.16.1\""
+            ],
+            "sources": [
+                {
+                    "type": "file",
+                    "url": "https://files.pythonhosted.org/packages/8d/9c/a4943974dd017756b066815e36b429321a2cfa1e7b74d496b26784df43d1/sip-6.16.1-py3-none-any.whl",
+                    "sha256": "e2680b2b68f76d391793d7cff0a06967399a38ec2f2ae3074bd3d3a66e316046"
+                }
+            ]
+        },
+        {
+            "name": "python3-wxPython",
+            "buildsystem": "simple",
+            "build-commands": [
+                "if [ \"$(uname -m)\" = \"x86_64\" ]; then DOXYGEN=/usr/bin/doxygen python -m pip install --verbose --exists-action=i --no-index --find-links=\"file://${PWD}\" --prefix=${FLATPAK_DEST} \"wxPython==4.4.0\" --no-build-isolation; else tar -xzf wxpython-4.4.0.tar.gz && patch -p1 -d wxpython-4.4.0 -i \"${PWD}/wxpython-4.4.0-etg-constexpr-doxygen.patch\" && DOXYGEN=/usr/bin/doxygen python -m pip install --verbose --exists-action=i --no-index --find-links=\"file://${PWD}\" --prefix=${FLATPAK_DEST} \"./wxpython-4.4.0\" --no-build-isolation; fi"
+            ],
+            "sources": [
                 {
                     "type": "file",
                     "url": "https://files.pythonhosted.org/packages/d7/d8/05696357e0311f5b5c316d7b95f46c669dd9c15aaeecbb48c7d0aeb88c40/appdirs-1.4.4.tar.gz",
@@ -32,8 +89,8 @@
                 },
                 {
                     "type": "file",
-                    "url": "https://files.pythonhosted.org/packages/58/a2/bb081bab032533a855d44de1d56f8e8426114ff1ba5d1f07a438a0a654f8/idna-3.20-py3-none-any.whl",
-                    "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c"
+                    "url": "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz",
+                    "sha256": "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
                 },
                 {
                     "type": "file",
@@ -47,8 +104,17 @@
                 },
                 {
                     "type": "file",
-                    "url": "https://files.pythonhosted.org/packages/3d/dd/026f6286f8beefcdd9551ad2e05b4e3edb45e638cdc067db211c53c950ce/wxpython-4.3.1.tar.gz",
-                    "sha256": "4e3a95b63175be8e10f0662de506a36d8cc6cb86ecc5b30ae880c8dafb34a0cd"
+                    "url": "https://files.pythonhosted.org/packages/de/c8/b7bbe257b8ce2d368948504abad8fe4b4c69f310c6ac06748e5b41f8467e/wxpython-4.4.0-cp314-cp314-manylinux_2_39_x86_64.whl",
+                    "sha256": "27a2089d4d5a2933cc6e85c37e22a9090d93c6ab3f9a63fba654d046ee0c9481"
+                },
+                {
+                    "type": "file",
+                    "url": "https://files.pythonhosted.org/packages/1d/2c/d37d8283387cf3a288300b7c5e2e84e754e4c6a91b6ff221591b5497baac/wxpython-4.4.0.tar.gz",
+                    "sha256": "0495b4b2cbcf575c3e623ad8953118521a8df7a4e277111055936a331b0a5983"
+                },
+                {
+                    "type": "file",
+                    "path": "wxpython-4.4.0-etg-constexpr-doxygen.patch"
                 }
             ]
         }
