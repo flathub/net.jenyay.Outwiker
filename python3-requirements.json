@@ -7,7 +7,7 @@
             "name": "python3-flit-core",
             "buildsystem": "simple",
             "build-commands": [
-                "python -m pip install -vvv --ignore-installed --no-index --find-links=\"file://${PWD}\" --prefix=${FLATPAK_DEST} \"flit_core==4.2.0\" "
+                "python -m pip install -vvv --no-index --find-links=\"file://${PWD}\" --prefix=${FLATPAK_DEST} \"flit_core==4.2.0\" "
             ],
             "sources": [
                 {
@@ -21,7 +21,7 @@
             "name": "python3-wheel",
             "buildsystem": "simple",
             "build-commands": [
-                "python -m pip install -vvv --ignore-installed --no-index --find-links=\"file://${PWD}\" --prefix=${FLATPAK_DEST} \"wheel==0.48.0\" "
+                "python -m pip install -vvv --no-index --find-links=\"file://${PWD}\" --prefix=${FLATPAK_DEST} \"wheel==0.48.0\" "
             ],
             "sources": [
                 {
@@ -73,7 +73,7 @@
             "name": "python3-setuptools",
             "buildsystem": "simple",
             "build-commands": [
-                "python -m pip install -vvv --ignore-installed --no-index --find-links=\"file://${PWD}\" --prefix=${FLATPAK_DEST} \"setuptools==84.0.0\" "
+                "python -m pip install -vvv --no-index --find-links=\"file://${PWD}\" --prefix=${FLATPAK_DEST} \"setuptools==84.0.0\" "
             ],
             "sources": [
                 {
