@@ -69,7 +69,7 @@
             "name": "python3-wxPython",
             "buildsystem": "simple",
             "build-commands": [
-                "DOXYGEN=/usr/bin/doxygen python -m pip install --verbose --exists-action=i --no-index --find-links=\"file://${PWD}\" --prefix=${FLATPAK_DEST} \"wxPython==4.4.0\" --no-build-isolation"
+                "if [ \"$(uname -m)\" = \"x86_64\" ]; then DOXYGEN=/usr/bin/doxygen python -m pip install --verbose --exists-action=i --no-index --find-links=\"file://${PWD}\" --prefix=${FLATPAK_DEST} \"wxPython==4.4.0\" --no-build-isolation; else tar -xzf wxpython-4.4.0.tar.gz && patch -p1 -d wxpython-4.4.0 -i \"${PWD}/wxpython-4.4.0-etg-constexpr-doxygen.patch\" && DOXYGEN=/usr/bin/doxygen python -m pip install --verbose --exists-action=i --no-index --find-links=\"file://${PWD}\" --prefix=${FLATPAK_DEST} \"./wxpython-4.4.0\" --no-build-isolation; fi"
             ],
             "sources": [
                 {
@@ -111,6 +111,10 @@
                     "type": "file",
                     "url": "https://files.pythonhosted.org/packages/1d/2c/d37d8283387cf3a288300b7c5e2e84e754e4c6a91b6ff221591b5497baac/wxpython-4.4.0.tar.gz",
                     "sha256": "0495b4b2cbcf575c3e623ad8953118521a8df7a4e277111055936a331b0a5983"
+                },
+                {
+                    "type": "file",
+                    "path": "wxpython-4.4.0-etg-constexpr-doxygen.patch"
                 }
             ]
         }

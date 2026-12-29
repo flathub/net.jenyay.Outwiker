@@ -1,0 +1,17 @@
+--- a/etgtools/extractors.py
++++ b/etgtools/extractors.py
+@@ -221,6 +221,14 @@
+     def extract(self, element):
+         super(VariableDef, self).extract(element)
+         self.type = flattenNode(element.find('type'))
++        # Doxygen 1.9.x includes the 'constexpr' keyword in the <type>
++        # element, but Doxygen 1.18 and later strip it and instead add a
++        # constexpr="yes" attribute to the <memberdef>.  The sip generator
++        # turns a 'constexpr ' type prefix into 'const ' (SIP has no
++        # constexpr), so normalize here to keep both Doxygen versions
++        # generating read-only variables.
++        if element.get('constexpr') == 'yes' and not self.type.startswith('constexpr '):
++            self.type = 'constexpr ' + self.type
+         self.definition = element.find('definition').text
+         self.argsString = element.find('argsstring').text
+ 
